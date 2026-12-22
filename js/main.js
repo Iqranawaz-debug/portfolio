@@ -585,6 +585,35 @@
   });
   lb.addEventListener('close', function () { if (opener) opener.focus(); });
 
+  /* ---------- demo videos: loaded only when opened ---------- */
+  var vb = $('.video-box');
+  var vPlayer = $('.video-player', vb);
+  var vCap = $('#video-caption');
+  var videos = {}, vOpener = null;
+  try { videos = JSON.parse($('#videos-data').textContent); } catch (e) {}
+  $$('[data-video]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = videos[b.dataset.video];
+      if (!v) return;
+      if (typeof vb.showModal !== 'function') { window.open(v.src, '_blank', 'noopener'); return; }
+      vOpener = b.getAttribute('aria-hidden') ? $('.video-btn[data-video="' + b.dataset.video + '"]') : b;
+      vPlayer.poster = v.poster;
+      vPlayer.src = v.src;
+      vCap.textContent = v.caption;
+      vb.showModal();
+      $('.lb-close', vb).focus();
+      var p = vPlayer.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+  });
+  $('.lb-close', vb).addEventListener('click', function () { vb.close(); });
+  vb.addEventListener('click', function (e) { if (e.target === vb) vb.close(); });
+  vb.addEventListener('close', function () {
+    vPlayer.pause();
+    vPlayer.removeAttribute('src'); vPlayer.load();
+    if (vOpener) vOpener.focus();
+  });
+
   /* ---------- copy email ---------- */
   var copyBtn = $('.copy-email');
   var copyStatus = $('.copy-status');

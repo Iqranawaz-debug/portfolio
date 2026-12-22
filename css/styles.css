@@ -580,6 +580,10 @@ ul, ol { margin: 0; padding: 0; }
 .lightbox-controls { display: flex; gap: 8px; justify-content: flex-end; }
 .lb-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; font-size: 1.4rem; line-height: 1; }
 .lb-btn:hover { border-color: var(--text); }
+.video-player { grid-column: 1 / -1; display: block; width: 100%; height: auto; max-height: calc(100vh - 120px); aspect-ratio: 16 / 9; border-radius: 10px; background: #000; }
+.video-btn { cursor: pointer; font-family: inherit; }
+.video-btn svg { flex: none; }
+.video-btn::after { content: none; }
 
 /* ---------- carousel dots (phone only) ---------- */
 .dots { display: none; }
