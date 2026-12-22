@@ -93,7 +93,7 @@
   /* ---------- rotating word ---------- */
   var rot = $('.rotator-word');
   if (rot && !reduceMotion.matches) {
-    var words = ['decisions', 'models', 'insights', 'deployed apps'];
+    var words = ['decisions', 'models', 'AI products', 'deployed apps'];
     var wi = 0;
     setInterval(function () {
       if (document.hidden) return;
